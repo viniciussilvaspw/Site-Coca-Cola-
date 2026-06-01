@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coca-Cola – O sabor que une o mundo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/localizador.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pacifico&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <img src="images/logo-vermelho.png" alt="Coca-Cola Logo" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#sabores">Sabores</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <button class="btn-nav" onclick="document.getElementById('lojas').scrollIntoView({behavior:'smooth'})">Onde
+        Comprar</button>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── MOBILE MENU ─── -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#produtos" onclick="closeMenu()">Produtos</a>
+    <a href="#sabores" onclick="closeMenu()">Sabores</a>
+    <a href="#sobre" onclick="closeMenu()">Sobre</a>
+    <a href="#sustentabilidade" onclick="closeMenu()">Sustentabilidade</a>
+    <a href="#contato" onclick="closeMenu()">Contato</a>
+    <button class="btn-nav"
+      onclick="closeMenu();document.getElementById('lojas').scrollIntoView({behavior:'smooth'})">Onde Comprar</button>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="produtos">
+    <div class="hero-wave"></div>
+    <div class="container">
+      <div class="hero-text">
+        <h1>O sabor<br>que une o<br>mundo</h1>
+        <p>Coca-Cola Original: refrescância incomparável que transforma qualquer momento em algo especial.</p>
+        <button class="btn-red"
+          onclick="document.getElementById('sabores').scrollIntoView({behavior:'smooth'})">Experimente</button>
+      </div>
+      <div class="hero-product">
+        <img src="images/coca-cola.png" alt="Lata Coca-Cola Original" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURES ─── -->
+  <section class="features" id="sustentabilidade">
+    <div class="container">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+        <div class="feature-text">
+          <h3>Feita com responsabilidade</h3>
+          <p>Compromisso com práticas sustentáveis e um futuro melhor para todos.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-wine-bottle"></i></div>
+        <div class="feature-text">
+          <h3>Sabor inconfundível</h3>
+          <p>A receita original que você conhece e ama desde sempre.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-people-group"></i></div>
+        <div class="feature-text">
+          <h3>Momentos que importam</h3>
+          <p>Coca-Cola transforma qualquer momento em algo inesquecível.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRODUCT SECTION ─── -->
+  <section class="product-section" id="sobre">
+    <div class="container">
+      <!-- coluna direita: texto -->
+      <div class="product-text">
+        <h2>Refrescância<br>para todos<br>os momentos</h2>
+        <p>Seja sozinho ou acompanhado, Coca-Cola é sempre a escolha perfeita para tornar tudo melhor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SABORES ─── -->
+  <section class="sabores" id="sabores">
+    <div class="container">
+      <h2 class="sabores-titulo">Encontre seu sabor favorito!</h2>
+
+      <!-- Produto 1 — imagem esquerda -->
+      <div class="sabor-row">
+        <div class="sabor-img-card">
+          <img src="images/coca-cola-original.png" alt="Coca-Cola Original" />
+        </div>
+        <div class="sabor-info">
+          <span class="sabor-tag">Clássico</span>
+          <h3>Coca-Cola<br>sabor original</h3>
+          <p>Refrigerante com sabor único e refrescante, vendido em mais de 200 países e considerado uma das maiores
+            marcas do mundo.</p>
+          <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)">
+              <span><i class="fas fa-circle-info" style="color:var(--red);margin-right:.4rem"></i> Ver Informação
+                Nutricional</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="accordion-body">
+              <table class="nutri-table">
+                <tr>
+                  <td>Porção</td>
+                  <td>350 ml</td>
+                </tr>
+                <tr>
+                  <td>Valor Energético</td>
+                  <td>150 kcal</td>
+                </tr>
+                <tr>
+                  <td>Carboidratos</td>
+                  <td>39 g</td>
+                </tr>
+                <tr>
+                  <td>Açúcares</td>
+                  <td>39 g</td>
+                </tr>
+                <tr>
+                  <td>Sódio</td>
+                  <td>45 mg</td>
+                </tr>
+                <tr>
+                  <td>Cafeína</td>
+                  <td>34 mg</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 2 — imagem direita -->
+      <div class="sabor-row reverse">
+        <div class="sabor-img-card">
+          <img src="images/coca-cola-sem-acucar.png" alt="Coca-Cola Sem Açúcar" />
+        </div>
+        <div class="sabor-info">
+          <span class="sabor-tag">Zero Açúcar</span>
+          <h3>Coca-Cola<br>Sem Açúcar</h3>
+          <p>Desde 2017, a Coca-Cola sem açúcar tem um novo sabor — ainda mais atraente para as pessoas que desejam
+            reduzir o consumo de calorias. O sabor que você adora, sem açúcar.</p>
+          <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)">
+              <span><i class="fas fa-circle-info" style="color:var(--red);margin-right:.4rem"></i> Ver Informação
+                Nutricional</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="accordion-body">
+              <table class="nutri-table">
+                <tr>
+                  <td>Porção</td>
+                  <td>350 ml</td>
+                </tr>
+                <tr>
+                  <td>Valor Energético</td>
+                  <td>1 kcal</td>
+                </tr>
+                <tr>
+                  <td>Carboidratos</td>
+                  <td>0 g</td>
+                </tr>
+                <tr>
+                  <td>Açúcares</td>
+                  <td>0 g</td>
+                </tr>
+                <tr>
+                  <td>Sódio</td>
+                  <td>40 mg</td>
+                </tr>
+                <tr>
+                  <td>Cafeína</td>
+                  <td>34 mg</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 3 — imagem esquerda -->
+      <div class="sabor-row">
+        <div class="sabor-img-card">
+          <img src="images/coca-cola-cafe-espresso.png" alt="Coca-Cola Plus Café Espresso" />
+        </div>
+        <div class="sabor-info">
+          <span class="sabor-tag">Edição Especial</span>
+          <h3>Coca-Cola Plus<br>Café Espresso</h3>
+          <p>O casamento perfeito entre as notas de café e o sabor de Coca-Cola, com 40% a mais de cafeína e 50% menos
+            açúcar do que Coca-Cola original.</p>
+          <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)">
+              <span><i class="fas fa-circle-info" style="color:var(--red);margin-right:.4rem"></i> Ver Informação
+                Nutricional</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="accordion-body">
+              <table class="nutri-table">
+                <tr>
+                  <td>Porção</td>
+                  <td>220 ml</td>
+                </tr>
+                <tr>
+                  <td>Valor Energético</td>
+                  <td>70 kcal</td>
+                </tr>
+                <tr>
+                  <td>Carboidratos</td>
+                  <td>18 g</td>
+                </tr>
+                <tr>
+                  <td>Açúcares</td>
+                  <td>18 g</td>
+                </tr>
+                <tr>
+                  <td>Sódio</td>
+                  <td>35 mg</td>
+                </tr>
+                <tr>
+                  <td>Cafeína</td>
+                  <td>69 mg</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lojas online -->
+      <div class="lojas" id="lojas">
+        <h3>Compre na sua loja online favorita</h3>
+        <div class="lojas-grid">
+          <a href="https://www.ifood.com.br/busca?q=coca-cola" target="_blank" rel="noopener" class="loja-btn"><i
+              class="fas fa-bag-shopping"></i> iFood</a>
+          <a href="https://www.rappi.com.br/busca/coca-cola" target="_blank" rel="noopener" class="loja-btn"><i
+              class="fas fa-bag-shopping"></i> Rappi</a>
+          <a href="https://www.amazon.com.br/s?k=coca-cola" target="_blank" rel="noopener" class="loja-btn"><i
+              class="fab fa-amazon"></i> Amazon</a>
+          <a href="https://www.mercadolivre.com.br/busca?q=coca-cola" target="_blank" rel="noopener" class="loja-btn"><i
+              class="fas fa-bag-shopping"></i> Mercado Livre</a>
+          <a href="https://www.americanas.com.br/busca/coca-cola" target="_blank" rel="noopener" class="loja-btn"><i
+              class="fas fa-bag-shopping"></i> Americanas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA BANNER ─── -->
+  <section class="cta-banner" id="contato">
+    <div class="container">
+      <h2>Abra uma Coca-Cola<br>e sinta a diferença.</h2>
+      <button class="btn-outline-white" onclick="document.getElementById('lojas').scrollIntoView({behavior:'smooth'})">
+        Encontre perto de você
+        <i class="fas fa-location-dot"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-left">
+        <a href="#" class="footer-logo">
+          <img src="images/logo-branco.png" alt="Coca-Cola Logo" />
+        </a>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">© 2026 The Coca-Cola Company.<br>Todos os direitos reservados.</p>
+      </div>
+
+      <nav class="footer-links">
+        <a href="https://www.coca-cola.com/br/pt/legal/privacy-policy" target="_blank" rel="noopener">Privacidade</a>
+        <a href="https://www.coca-cola.com/br/pt/legal/terms-of-use" target="_blank" rel="noopener">Termos de uso</a>
+        <a href="https://www.coca-cola.com/br/pt/careers" target="_blank" rel="noopener">Trabalhe conosco</a>
+      </nav>
+
+      <div class="footer-social">
+        <a href="https://www.instagram.com/cocacolabrasil" target="_blank" rel="noopener" aria-label="Instagram"><i
+            class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/CocaColaBrasil" target="_blank" rel="noopener" aria-label="Facebook"><i
+            class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com/CocaColaBrasil" target="_blank" rel="noopener" aria-label="Twitter"><i
+            class="fab fa-x-twitter"></i></a>
+        <a href="https://www.youtube.com/@CocaColaBrasil" target="_blank" rel="noopener" aria-label="YouTube"><i
+            class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/localizador.js"></script>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+    mobileMenu.addEventListener('click', e => { if (e.target === mobileMenu) closeMenu(); });
+
+    // ── Active nav link no scroll ──
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navAnchors.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+
+    // ── Accordion Nutricional ──
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const isOpen = body.classList.contains('open');
+
+      // fecha todos
+      document.querySelectorAll('.accordion-body.open').forEach(b => b.classList.remove('open'));
+      document.querySelectorAll('.accordion-btn.active').forEach(b => b.classList.remove('active'));
+
+      // abre o clicado (se estava fechado)
+      if (!isOpen) {
+        body.classList.add('open');
+        btn.classList.add('active');
+      }
+    }
+  </script>
+</body>
+
+</html>

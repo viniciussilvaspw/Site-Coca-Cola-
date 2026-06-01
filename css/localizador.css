@@ -1,0 +1,620 @@
+/* ═══════════════════════════════════════════════════════════════
+   LOCALIZADOR COCA-COLA — CSS Premium
+   Autor: Geolocation Feature
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── VARIÁVEIS ─── */
+:root {
+  --loc-red:        #e8001e;
+  --loc-red-dark:   #c0001a;
+  --loc-red-glow:   rgba(232, 0, 30, 0.15);
+  --loc-white:      #ffffff;
+  --loc-black:      #0a0a0a;
+  --loc-gray-100:   #f8f8f8;
+  --loc-gray-200:   #efefef;
+  --loc-gray-400:   #aaaaaa;
+  --loc-gray-600:   #666666;
+  --loc-glass:      rgba(255, 255, 255, 0.85);
+  --loc-glass-border: rgba(255, 255, 255, 0.6);
+  --loc-shadow-lg:  0 32px 80px rgba(0, 0, 0, 0.18), 0 8px 24px rgba(0, 0, 0, 0.1);
+  --loc-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.07);
+  --loc-radius:     16px;
+  --loc-radius-sm:  10px;
+  --loc-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── OVERLAY ─── */
+.loc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.loc-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ─── MODAL ─── */
+.loc-modal {
+  background: var(--loc-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--loc-glass-border);
+  border-radius: var(--loc-radius);
+  box-shadow: var(--loc-shadow-lg);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.loc-overlay.active .loc-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* ─── HEADER DO MODAL ─── */
+.loc-header {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.loc-header-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.loc-header-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--loc-red);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--loc-white);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.loc-header h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--loc-black);
+  margin: 0 0 3px;
+  line-height: 1.2;
+}
+
+.loc-header p {
+  font-size: .78rem;
+  color: var(--loc-gray-600);
+  margin: 0;
+}
+
+.loc-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--loc-gray-200);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--loc-gray-600);
+  font-size: .85rem;
+  flex-shrink: 0;
+  transition: var(--loc-transition);
+}
+
+.loc-close:hover {
+  background: var(--loc-red);
+  color: var(--loc-white);
+  transform: rotate(90deg);
+}
+
+/* ─── BUSCA MANUAL ─── */
+.loc-search-wrap {
+  padding: 16px 28px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.loc-search-label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--loc-gray-400);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.loc-search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.loc-search-input {
+  flex: 1;
+  background: var(--loc-gray-100);
+  border: 1.5px solid transparent;
+  border-radius: var(--loc-radius-sm);
+  padding: 10px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: .88rem;
+  color: var(--loc-black);
+  outline: none;
+  transition: var(--loc-transition);
+}
+
+.loc-search-input::placeholder { color: var(--loc-gray-400); }
+
+.loc-search-input:focus {
+  border-color: var(--loc-red);
+  background: var(--loc-white);
+  box-shadow: 0 0 0 3px var(--loc-red-glow);
+}
+
+.loc-search-btn {
+  background: var(--loc-red);
+  color: var(--loc-white);
+  border: none;
+  border-radius: var(--loc-radius-sm);
+  padding: 10px 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--loc-transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loc-search-btn:hover {
+  background: var(--loc-red-dark);
+  transform: translateY(-1px);
+}
+
+.loc-search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─── DIVISOR GPS ─── */
+.loc-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 28px 0;
+  flex-shrink: 0;
+}
+
+.loc-divider::before,
+.loc-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.loc-divider span {
+  font-size: .72rem;
+  color: var(--loc-gray-400);
+  font-weight: 600;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+.loc-gps-btn {
+  margin: 10px 28px 0;
+  width: calc(100% - 56px);
+  background: transparent;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: var(--loc-radius-sm);
+  padding: 10px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--loc-black);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--loc-transition);
+  flex-shrink: 0;
+}
+
+.loc-gps-btn i { color: var(--loc-red); }
+
+.loc-gps-btn:hover {
+  border-color: var(--loc-red);
+  background: var(--loc-red-glow);
+  color: var(--loc-red);
+}
+
+.loc-gps-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── CORPO SCROLLÁVEL ─── */
+.loc-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 28px 28px;
+  scroll-behavior: smooth;
+}
+
+.loc-body::-webkit-scrollbar { width: 4px; }
+.loc-body::-webkit-scrollbar-track { background: transparent; }
+.loc-body::-webkit-scrollbar-thumb { background: rgba(0,0,0,.15); border-radius: 4px; }
+
+/* ─── ESTADO INICIAL ─── */
+.loc-state-idle {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.loc-state-idle .loc-state-icon {
+  font-size: 3rem;
+  color: var(--loc-gray-200);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.loc-state-idle p {
+  font-size: .9rem;
+  color: var(--loc-gray-400);
+  line-height: 1.6;
+}
+
+/* ─── LOADING ─── */
+.loc-loading {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0;
+  gap: 20px;
+}
+
+.loc-loading.active { display: flex; }
+
+.loc-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--loc-gray-200);
+  border-top-color: var(--loc-red);
+  border-radius: 50%;
+  animation: loc-spin 0.8s linear infinite;
+}
+
+@keyframes loc-spin {
+  to { transform: rotate(360deg); }
+}
+
+.loc-loading-text {
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--loc-gray-600);
+  animation: loc-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loc-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ─── ERRO ─── */
+.loc-error {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 0;
+  gap: 12px;
+}
+
+.loc-error.active { display: flex; }
+
+.loc-error-icon {
+  width: 56px;
+  height: 56px;
+  background: #fff0f2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--loc-red);
+}
+
+.loc-error h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--loc-black);
+  margin: 0;
+}
+
+.loc-error p {
+  font-size: .84rem;
+  color: var(--loc-gray-600);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 320px;
+}
+
+/* ─── RESULTADOS ─── */
+.loc-results { display: none; }
+.loc-results.active { display: block; }
+
+.loc-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.loc-results-count {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--loc-gray-400);
+}
+
+.loc-results-location {
+  font-size: .78rem;
+  color: var(--loc-gray-400);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.loc-results-location i { color: var(--loc-red); }
+
+/* ─── CARD DE RESULTADO ─── */
+.loc-card {
+  background: var(--loc-white);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: var(--loc-radius-sm);
+  padding: 16px;
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+  box-shadow: var(--loc-shadow-card);
+  transition: var(--loc-transition);
+  animation: loc-card-in 0.35s ease forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@keyframes loc-card-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loc-card:hover {
+  border-color: rgba(232, 0, 30, 0.2);
+  box-shadow: 0 4px 20px rgba(232, 0, 30, 0.08);
+  transform: translateY(-2px);
+}
+
+.loc-card-name {
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--loc-black);
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.loc-card-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--loc-red);
+  background: #fff0f2;
+  padding: 2px 8px;
+  border-radius: 50px;
+  margin-bottom: 6px;
+}
+
+.loc-card-address {
+  font-size: .8rem;
+  color: var(--loc-gray-600);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  line-height: 1.4;
+}
+
+.loc-card-address i { color: var(--loc-gray-400); margin-top: 2px; flex-shrink: 0; }
+
+.loc-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.loc-btn-route {
+  background: var(--loc-red);
+  color: var(--loc-white);
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: var(--loc-transition);
+}
+
+.loc-btn-route:hover {
+  background: var(--loc-red-dark);
+  transform: translateY(-1px);
+}
+
+.loc-btn-maps {
+  background: transparent;
+  color: var(--loc-black);
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: .75rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: var(--loc-transition);
+}
+
+.loc-btn-maps:hover {
+  border-color: var(--loc-red);
+  color: var(--loc-red);
+}
+
+/* Badge de distância */
+.loc-distance {
+  background: var(--loc-gray-100);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 64px;
+  flex-shrink: 0;
+}
+
+.loc-distance-val {
+  display: block;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--loc-red);
+  line-height: 1;
+}
+
+.loc-distance-unit {
+  display: block;
+  font-size: .64rem;
+  font-weight: 600;
+  color: var(--loc-gray-400);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-top: 2px;
+}
+
+/* ─── VAZIO ─── */
+.loc-empty {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 0;
+  gap: 12px;
+}
+
+.loc-empty.active { display: flex; }
+
+.loc-empty-icon {
+  font-size: 2.4rem;
+  color: var(--loc-gray-200);
+}
+
+.loc-empty h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--loc-black);
+  margin: 0;
+}
+
+.loc-empty p {
+  font-size: .84rem;
+  color: var(--loc-gray-600);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ─── CACHE BADGE ─── */
+.loc-cache-badge {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: .72rem;
+  color: var(--loc-gray-400);
+  padding: 6px 10px;
+  background: var(--loc-gray-100);
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.loc-cache-badge.active { display: flex; }
+.loc-cache-badge i { color: var(--loc-red); }
+
+/* ─── ANIMAÇÃO DO BOTÃO PRINCIPAL ─── */
+.btn-outline-white.loc-searching {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.btn-outline-white.loc-searching::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: loc-shimmer 1s infinite;
+}
+
+@keyframes loc-shimmer {
+  to { left: 100%; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  .loc-modal { max-height: 95vh; border-radius: 16px 16px 0 0; }
+  .loc-overlay { align-items: flex-end; padding: 0; }
+  .loc-overlay.active .loc-modal { transform: translateY(0) scale(1); }
+  .loc-header, .loc-search-wrap, .loc-body { padding-left: 20px; padding-right: 20px; }
+  .loc-gps-btn { margin-left: 20px; margin-right: 20px; width: calc(100% - 40px); }
+  .loc-card { grid-template-columns: 1fr; }
+  .loc-distance { display: flex; align-items: center; gap: 6px; min-width: unset; width: fit-content; }
+  .loc-distance-val { font-size: .88rem; }
+}

@@ -1,0 +1,888 @@
+  *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --red: #e8001e;
+      --red-dark: #c0001a;
+      --red-foot: #b0001a;
+      --bg: #f5f5f5;
+      --white: #ffffff;
+      --black: #111111;
+      --gray: #666666;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ─── CONTAINER PADRÃO ─── */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--white);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, .1);
+      height: 70px;
+    }
+
+    .navbar .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo texto estilo Coca-Cola */
+    .logo img {
+      width: 120px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      opacity: 0.95;
+      transition: all 0.3s ease;
+    }
+
+    .logo img:hover {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--black);
+      text-decoration: none;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+    }
+
+    .nav-links a.active {
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 2px;
+    }
+
+    .btn-nav {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      padding: .65rem 1.5rem;
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-nav:hover {
+      background: var(--red-dark);
+      transform: scale(1.03);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--white);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.4rem;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      animation: fadeIn .2s ease;
+    }
+
+    .mobile-menu a {
+      color: var(--black);
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--red);
+    }
+
+    .mobile-menu .btn-nav {
+      font-size: .9rem;
+      padding: .85rem 2.4rem;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      margin-top: 70px;
+      min-height: calc(100vh - 70px);
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero .container {
+      height: calc(100vh - 70px);
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Curva vermelha — ocupa metade direita */
+    .hero-wave {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 54%;
+      height: 100%;
+      background: var(--red);
+      clip-path: ellipse(88% 100% at 100% 50%);
+      z-index: 0;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.6rem, 4.8vw, 4.6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--black);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-text p {
+      font-size: .98rem;
+      color: var(--gray);
+      line-height: 1.75;
+      margin-bottom: 2.2rem;
+      max-width: 300px;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      padding: .9rem 2.6rem;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+      transform: scale(1.04);
+    }
+
+    .hero-product {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-product img {
+      width: min(280px, 85%);
+      filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .35));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-16px);
+      }
+    }
+
+    /* ─── FEATURES ─── */
+    .features {
+      background: var(--red);
+      padding: 4.5rem 0;
+    }
+
+    .features .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.4rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1.4rem;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, .45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.15rem;
+    }
+
+    .feature-text h3 {
+      color: var(--white);
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: .45rem;
+      line-height: 1.3;
+    }
+
+    .feature-text p {
+      color: rgba(255, 255, 255, .75);
+      font-size: .83rem;
+      line-height: 1.65;
+    }
+
+    /* ─── PRODUCT SECTION ─── */
+    .product-section {
+      position: relative;
+      min-height: 700px;
+      padding: 6rem 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #fff;
+    }
+
+    /* Banner */
+    .product-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+
+      background-image: url('../images/banner-coca-cola.png');
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+
+      opacity: 1;
+      /* <- aqui estava o problema */
+      z-index: 0;
+    }
+
+    /* Overlay opcional premium */
+    .product-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg,
+          rgba(255, 255, 255, 0.237) 0%,
+          rgba(255, 255, 255, 0.241) 35%,
+          rgba(255, 255, 255, 0.2) 70%,
+          rgba(255, 255, 255, 0) 100%);
+      z-index: 1;
+    }
+
+    /* Conteúdo acima */
+    .product-section .container {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .product-text {
+      grid-column: 2;
+    }
+
+    .product-text h2 {
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      color: #111;
+      margin-bottom: 1.5rem;
+    }
+
+    .product-text p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.8;
+      max-width: 420px;
+    }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: var(--red);
+      padding: 5rem 0;
+    }
+
+    .cta-banner .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h2 {
+      color: var(--white);
+      font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+      border-radius: 50px;
+      padding: .9rem 2rem;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      transition: background .2s, color .2s, transform .15s;
+      white-space: nowrap;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-outline-white:hover {
+      background: var(--white);
+      color: var(--red);
+      transform: scale(1.03);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--red-foot);
+      padding: 2.4rem 0;
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo img {
+      width: 120px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      opacity: 0.95;
+      transition: all 0.3s ease;
+    }
+
+    .footer-logo img:hover {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .footer-divider {
+      width: 1px;
+      height: 34px;
+      background: rgba(255, 255, 255, .3);
+    }
+
+    .footer-copy {
+      color: rgba(255, 255, 255, .7);
+      font-size: .74rem;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, .82);
+      font-size: .78rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      color: rgba(255, 255, 255, .8);
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: color .2s, transform .2s;
+    }
+
+    .footer-social a:hover {
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ─── SABORES ─── */
+    .sabores {
+      background: #efefef;
+      padding: 6rem 0;
+    }
+
+    .sabores-titulo {
+      text-align: center;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 900;
+      color: var(--black);
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .sabores-titulo::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--red);
+      margin: .8rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* linha de produto */
+    .sabor-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 3rem 0;
+      border-top: 1px solid rgba(0, 0, 0, .08);
+    }
+
+    .sabor-row:last-of-type {
+      border-bottom: 1px solid rgba(0, 0, 0, .08);
+    }
+
+    /* card da imagem */
+    .sabor-img-card {
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      aspect-ratio: 1;
+    }
+
+    .sabor-img-card img {
+      width: 85%;
+      object-fit: contain;
+    }
+
+    /* texto do produto */
+    .sabor-tag {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: .6rem;
+    }
+
+    .sabor-info h3 {
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1.15;
+      margin-bottom: .9rem;
+    }
+
+    .sabor-info p {
+      font-size: .92rem;
+      color: var(--gray);
+      line-height: 1.75;
+      margin-bottom: 1.6rem;
+      max-width: 380px;
+    }
+
+    /* accordion */
+    .accordion {
+      border: 1px solid rgba(0, 0, 0, .12);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 380px;
+    }
+
+    .accordion-btn {
+      width: 100%;
+      background: var(--white);
+      border: none;
+      padding: .9rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--black);
+      transition: background .2s;
+      gap: .6rem;
+    }
+
+    .accordion-btn:hover {
+      background: #f9f9f9;
+    }
+
+    .accordion-btn i {
+      color: var(--red);
+      font-size: .75rem;
+      transition: transform .35s;
+      flex-shrink: 0;
+    }
+
+    .accordion-btn.active i {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+      background: #fafafa;
+    }
+
+    .accordion-body.open {
+      max-height: 300px;
+    }
+
+    .nutri-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .8rem;
+    }
+
+    .nutri-table td {
+      padding: .5rem 1.2rem;
+      border-bottom: 1px solid rgba(0, 0, 0, .06);
+      color: var(--gray);
+    }
+
+    .nutri-table td:first-child {
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .nutri-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* loja online */
+    .lojas {
+      margin-top: 5rem;
+      text-align: center;
+    }
+
+    .lojas h3 {
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      font-weight: 900;
+      color: var(--black);
+      margin-bottom: 2rem;
+    }
+
+    .lojas-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .loja-btn {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      border: 1.5px solid rgba(0, 0, 0, .14);
+      border-radius: 50px;
+      padding: .65rem 1.4rem;
+      background: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--black);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .2s, color .2s, box-shadow .2s, transform .15s;
+    }
+
+    .loja-btn i {
+      color: var(--red);
+      font-size: .9rem;
+    }
+
+    .loja-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+      box-shadow: 0 4px 16px rgba(232, 0, 30, .12);
+      transform: translateY(-2px);
+    }
+
+    /* inversão da linha — texto à esquerda alinhado à direita, imagem à direita */
+    .sabor-row.reverse .sabor-img-card {
+      order: 2;
+    }
+
+    .sabor-row.reverse .sabor-info {
+      order: 1;
+      text-align: right;
+    }
+
+    .sabor-row.reverse .sabor-info p {
+      margin-left: auto;
+    }
+
+    .sabor-row.reverse .accordion {
+      margin-left: auto;
+    }
+
+    .sabor-row.reverse .accordion-btn {
+      flex-direction: row-reverse;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+
+      /* Nav */
+      .nav-links,
+      .btn-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      /* Hero */
+      .hero .container {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+        gap: 2rem;
+      }
+
+      .hero-wave {
+        width: 100%;
+        height: 48%;
+        top: auto;
+        bottom: 0;
+        clip-path: ellipse(120% 65% at 50% 100%);
+      }
+
+      .hero-text h1 {
+        font-size: 2.6rem;
+      }
+
+      .hero-text p {
+        max-width: 100%;
+      }
+
+      .hero-product img {
+        width: min(240px, 65%);
+      }
+
+      /* Features */
+      .features .container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      /* Product */
+      .product-section .container {
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+      }
+
+      .product-text {
+        grid-column: 1;
+      }
+
+      .product-text p {
+        max-width: 100%;
+      }
+
+      /* Sabores */
+      .sabor-row,
+      .sabor-row.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .sabor-row.reverse .sabor-img-card {
+        order: 0;
+      }
+
+      .sabor-row.reverse .sabor-info {
+        order: 1;
+      }
+
+      .sabor-info p,
+      .accordion {
+        max-width: 100%;
+      }
+
+      .lojas-grid {
+        gap: .7rem;
+      }
+
+      /* CTA */
+      .cta-banner .container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+
+      /* Footer */
+      footer .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+      }
+
+      .footer-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .6rem;
+      }
+
+      .footer-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 2.1rem;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: .7rem;
+      }
+    }
